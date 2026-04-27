@@ -14,6 +14,8 @@ class CustomForm extends StatelessWidget {
         children: [
           CustomTextFormField(text: "Email"),
           SizedBox(height: medium_gap),
+          CustomTextFormField(text: "Id"),
+          SizedBox(height: medium_gap),
           CustomTextFormField(text: "Password"),
           SizedBox(height: large_gap),
           TextButton(

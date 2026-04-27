@@ -6,16 +6,22 @@ import 'package:login_app/size.dart';
 class LoginPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
+    final keyboardHeight = MediaQuery.of(context).viewInsets.bottom;
+    final isKeyboardOpen = keyboardHeight > 0;
+
     return Scaffold(
-      body: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: ListView(
-          children: [
-            SizedBox(height: xlarge_gap),
-            Logo(title: "Login"),
-            SizedBox(height: large_gap),
-            CustomForm(),
-          ],
+      resizeToAvoidBottomInset: true,
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: EdgeInsets.symmetric(horizontal: 24),
+          child: Column(
+            children: [
+              SizedBox(height: xlarge_gap),
+              if (!isKeyboardOpen) Logo(title: "Login"),
+              SizedBox(height: large_gap),
+              CustomForm(),
+            ],
+          ),
         ),
       ),
     );
